@@ -10,6 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: gh release create "$GITHUB_REF_NAME" KahramanPark.apk --title "Kahraman Park ${GITHUB_REF_NAME#v}" --notes "Kurulum adımları: https://www.metomkp.com/tr/oyun"
+      - name: Release aç
         env:
           GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" KahramanPark.apk \
+            --title "Kahraman Park ${GITHUB_REF_NAME#v}" \
+            --notes "Kurulum adımları: https://www.metomkp.com/tr/oyun"
