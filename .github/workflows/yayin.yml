@@ -1,0 +1,15 @@
+# "v1.0.0" gibi bir etiket gönderilince depodaki APK'yı release olarak yayınlar.
+name: yayin
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh release create "$GITHUB_REF_NAME" KahramanPark.apk --title "Kahraman Park ${GITHUB_REF_NAME#v}" --notes "Kurulum adımları: https://www.metomkp.com/tr/oyun"
+        env:
+          GH_TOKEN: ${{ github.token }}
